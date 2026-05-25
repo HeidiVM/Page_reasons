@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panel Admin - REASONS</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #f4f6f9;
+}
+
+header {
+  background: #0a2540;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.logout {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  background: red;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  background: #0077b6;
+}
+
+.tab {
+  padding: 15px 25px;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+}
+
+.tab.active {
+  background: #023e8a;
+}
+
+.container {
+  max-width: 700px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #0077b6;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #023e8a;
+}
+
+.hidden {
+  display: none;
+}
+
+.success {
+  text-align: center;
+  color: green;
+  margin-top: 10px;
+}
+
+.card {
+  background: #eef6ff;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Panel Administrador - REASONS</h1>
+  <div class="logout" onclick="logout()">Cerrar sesión</div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="mostrarTab(event,'proyectos')">Proyectos</div>
+  <div class="tab" onclick="mostrarTab(event,'articulos')">Artículos</div>
+  <div class="tab" onclick="mostrarTab(event,'ver')">Ver Publicaciones</div>
+</div>
+
+<!-- CREAR PROYECTO -->
+<div id="proyectos" class="container">
+  <h2>Crear Proyecto</h2>
+
+  <form id="formProyecto">
+    <input type="text" id="tituloP" placeholder="Título" required>
+    <textarea id="participantes" placeholder="Participantes"></textarea>
+    <textarea id="descripcionP" placeholder="Descripción"></textarea>
+    <textarea id="objetivos" placeholder="Objetivos"></textarea>
+    <textarea id="resultados" placeholder="Resultados"></textarea>
+
+    <button type="submit">Guardar Proyecto</button>
+  </form>
+
+  <div id="msgProyecto" class="success"></div>
+</div>
+
+<!-- CREAR ARTICULO -->
+<div id="articulos" class="container hidden">
+  <h2>Crear Artículo Científico</h2>
+
+  <form id="formArticulo">
+    <input type="text" id="tituloA" placeholder="Título" required>
+    <textarea id="autores" placeholder="Autores"></textarea>
+    <textarea id="resumen" placeholder="Resumen"></textarea>
+    <textarea id="cita" placeholder="Cita"></textarea>
+    <input type="text" id="portada" placeholder="URL imagen">
+
+    <button type="submit">Guardar Artículo</button>
+  </form>
+
+  <div id="msgArticulo" class="success"></div>
+</div>
+
+<!-- VER PUBLICACIONES -->
+<div id="ver" class="container hidden">
+  <h2>Proyectos creados</h2>
+  <div id="listaProyectos"></div>
+
+  <h2>Artículos creados</h2>
+  <div id="listaArticulos"></div>
+</div>
+
+<script>
+const API = "http://localhost:3000/api";
+
+/* 🔐 PROTECCIÓN ADMIN */
+if (localStorage.getItem("rol") !== "admin") {
+  window.location.href = "login.html";
+}
+
+/* 🚪 CERRAR SESIÓN */
+function logout() {
+  localStorage.removeItem("rol");
+  window.location.href = "login.html";
+}
+
+/* 🔄 CAMBIAR TABS */
+function mostrarTab(e, tab) {
+  document.querySelectorAll(".container").forEach(c => c.classList.add("hidden"));
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+
+  document.getElementById(tab).classList.remove("hidden");
+  e.target.classList.add("active");
+
+  if (tab === "ver") cargarDatos();
+}
+
+/* 🚀 CREAR PROYECTO */
+document.getElementById("formProyecto").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const data = {
+    titulo: tituloP.value,
+    participantes: participantes.value,
+    descripcion: descripcionP.value,
+    objetivos: objetivos.value,
+    resultados: resultados.value
+  };
+
+  await fetch(`${API}/proyectos`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  });
+
+  msgProyecto.innerText = "✅ Proyecto guardado";
+  e.target.reset();
+});
+
+/* 🚀 CREAR ARTICULO */
+document.getElementById("formArticulo").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const data = {
+    titulo: tituloA.value,
+    autores: autores.value,
+    resumen: resumen.value,
+    cita: cita.value,
+    portada: portada.value
+  };
+
+  await fetch(`${API}/articulos`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  });
+
+  msgArticulo.innerText = "✅ Artículo guardado";
+  e.target.reset();
+});
+
+/* 📥 CARGAR PUBLICACIONES */
+async function cargarDatos() {
+  try {
+    // PROYECTOS
+    const resP = await fetch(`${API}/proyectos`);
+    const proyectos = await resP.json();
+
+    listaProyectos.innerHTML = proyectos.map(p => `
+      <div class="card">
+        <b>${p.titulo}</b><br>
+        ${p.descripcion || ""}
+      </div>
+    `).join("");
+
+    // ARTICULOS
+    const resA = await fetch(`${API}/articulos`);
+    const articulos = await resA.json();
+
+    listaArticulos.innerHTML = articulos.map(a => `
+      <div class="card">
+        <b>${a.titulo}</b><br>
+        ${a.resumen || ""}
+      </div>
+    `).join("");
+
+  } catch (err) {
+    console.error("Error cargando datos:", err);
+  }
+}
+</script>
+
+</body>
+</html>

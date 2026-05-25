@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Proyectos y Artículos - REASONS</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f9;
+      margin: 0;
+    }
+
+    header {
+      background: #0a2540;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .contenedor {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: aparecer 0.6s forwards;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    @keyframes aparecer {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tipo {
+      font-size: 12px;
+      font-weight: bold;
+      color: #0077b6;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Proyectos y Artículos Científicos</h1>
+  <nav>
+  <a href="index.html">Inicio</a>
+  <a href="about.html">Nosotros</a>
+  <a href="projects.html">Proyectos</a>
+  <a href="contact.html">Contacto</a>
+</nav>
+</header>
+
+
+<h2>Proyectos de Investigación</h2>
+<div id="proyectos" class="contenedor"></div>
+
+<h2>Artículos Científicos</h2>
+<div id="articulos" class="contenedor"></div>
+
+<script src="js/projects.js"></script>
+
+</body>
+</html>

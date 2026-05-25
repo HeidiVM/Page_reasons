@@ -1,0 +1,172 @@
+body {
+  font-family: Arial;
+  margin: 20px;
+}
+
+nav a {
+  margin: 10px;
+  text-decoration: none;
+}
+
+form {
+  margin-top: 20px;
+}
+
+input, textarea {
+  display: block;
+  margin: 10px 0;
+  width: 300px;
+}
+form {
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 10px;
+  width: 350px;
+}
+
+button {
+  background: #007BFF;
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f9;
+}
+
+/* NAV */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  background: #0a3d62;
+  color: white;
+  padding: 15px 30px;
+}
+
+.navbar a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 40px;
+  background: white;
+}
+
+.logo {
+  width: 120px;
+  margin-bottom: 10px;
+}
+
+/* CONTENEDOR */
+.container {
+  padding: 30px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* TARJETAS */
+.cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  flex: 1;
+  min-width: 250px;
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+
+/* DESTACADO */
+.highlight {
+  background: #dff9fb;
+  border-left: 5px solid #0a3d62;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #0a3d62;
+  color: white;
+}
+/* ✨ HOVER TARJETAS */
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0px 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ✨ LOGO ANIMADO */
+.logo {
+  width: 120px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ✨ NAV ANIMACIÓN */
+.navbar {
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.foto {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.member {
+  cursor: pointer;
+  text-align: center;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+  background: white;
+  margin: 10% auto;
+  padding: 20px;
+  width: 60%;
+  border-radius: 10px;
+}
+
+.close {
+  float: right;
+  font-size: 28px;
+  cursor: pointer;
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nosotros - REASONS</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Animaciones -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <h2>REASONS</h2>
+  <div>
+    <a href="index.html">Inicio</a>
+    <a href="projects.html">Proyectos</a>
+    <a href="contact.html">Contacto</a>
+  </div>
+</nav>
+
+<section class="container">
+  <h1>Equipo de Investigación</h1>
+
+  <div class="cards">
+
+    <!-- 👤 MIEMBRO 1 -->
+    <div class="card member" onclick="mostrarInfo(1)">
+      <img src="img/Israel.jpg" class="foto">
+      <h3>Israel Naranjo</h3>
+    </div>
+
+    <!-- DUPLICA HASTA 12 -->
+    <div class="card member" onclick="mostrarInfo(2)">
+      <img src="img/user2.jpg" class="foto">
+      <h3>Miembro 2</h3>
+    </div>
+
+    <div class="card member" onclick="mostrarInfo(3)">
+      <img src="img/user3.jpg" class="foto">
+      <h3>Miembro 3</h3>
+    </div>
+
+    <div class="card member" onclick="mostrarInfo(4)">
+      <img src="img/user4.jpg" class="foto">
+      <h3>Miembro 4</h3>
+    </div>
+
+    <div class="card member" onclick="mostrarInfo(5)">
+      <img src="img/user5.jpg" class="foto">
+      <h3>Miembro 5</h3>
+    </div>
+
+    <div class="card member" onclick="mostrarInfo(6)">
+      <img src="img/user6.jpg" class="foto">
+      <h3>Miembro 6</h3>
+    </div>
+
+    <div class="card member" onclick="mostrarInfo(7)">
+      <img src="img/user7.jpg" class="foto">
+      <h3>Miembro 7</h3>
+    </div>
+
+    <div class="card member" onclick="mostrarInfo(8)">
+      <img src="img/user8.jpg" class="foto">
+      <h3>Miembro 8</h3>
+    </div>
+
+    <div class="card member" onclick="mostrarInfo(9)">
+      <img src="img/user9.jpg" class="foto">
+      <h3>Miembro 9</h3>
+    </div>
+
+    <div class="card member" onclick="mostrarInfo(10)">
+      <img src="img/user10.jpg" class="foto">
+      <h3>Miembro 10</h3>
+    </div>
+
+    <div class="card member" onclick="mostrarInfo(11)">
+      <img src="img/user11.jpg" class="foto">
+      <h3>Miembro 11</h3>
+    </div>
+
+    <div class="card member" onclick="mostrarInfo(12)">
+      <img src="img/user12.jpg" class="foto">
+      <h3>Miembro 12</h3>
+    </div>
+
+  </div>
+</section>
+
+<!-- 🪟 MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="cerrarModal()">&times;</span>
+    <h2 id="nombre"></h2>
+    <p id="info"></p>
+  </div>
+</div>
+
+<script src="js/about.js"></script>
+
+</body>
+</html>
